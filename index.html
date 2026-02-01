@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<link rel="canonical" href="https://your-ai-hub.example.com">
+
+<title>AI Hub</title>
+
+<link rel="icon" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<text y='0.9em' font-size='90'>🤖</text>
+</svg>">
+
+<style>
+:root {
+    --bg1: #0f2027;
+    --bg2: #203a43;
+    --card: rgba(255,255,255,0.1);
+    --text: #ffffff;
+    --accent: #00c6ff;
+}
+
+.light {
+    --bg1: #f4f6f8;
+    --bg2: #dfe6ed;
+    --card: #ffffff;
+    --text: #000000;
+    --accent: #007bff;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2));
+    color: var(--text);
+    transition: 0.3s;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.controls {
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    padding: 15px;
+}
+
+.controls input,
+.controls select,
+.controls button {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 0.9rem;
+}
+
+.controls button {
+    cursor: pointer;
+    background: var(--accent);
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.ai-card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.ai-card:hover {
+    transform: translateY(-6px);
+}
+
+.ai-card span {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+.ai-card a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 14px;
+    background: var(--accent);
+    color: #000;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🤖 AI Hub</h1>
+    <p>All accessible AI tools in one secure place</p>
+</header>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Search AI tools…">
+    
+    <select id="category">
+        <option value="all">All Categories</option>
+        <option value="Chat">Chat</option>
+        <option value="Image">Image</option>
+        <option value="Video">Video</option>
+        <option value="Code">Code</option>
+        <option value="Research">Research</option>
+    </select>
+
+    <button onclick="toggleTheme()">🌙 / 🌞 Theme</button>
+</div>
+
+<main class="container" id="aiContainer"></main>
+
+<footer>
+    Created by <strong>Ahmed Fathi</strong>
+</footer>
+
+<script>
+const aiTools = [
+    { name: "ChatGPT", category: "Chat", desc: "Conversational AI for writing and coding.", link: "https://chat.openai.com" },
+    { name: "Claude AI", category: "Chat", desc: "Reasoning-focused AI assistant.", link: "https://claude.ai" },
+    { name: "Google Gemini", category: "Research", desc: "Google’s AI for research.", link: "https://gemini.google.com" },
+    { name: "Midjourney", category: "Image", desc: "AI image generation.", link: "https://www.midjourney.com" },
+    { name: "DALL·E", category: "Image", desc: "Text-to-image AI.", link: "https://openai.com/dall-e" },
+    { name: "Runway ML", category: "Video", desc: "AI video creation.", link: "https://runwayml.com" },
+    { name: "GitHub Copilot", category: "Code", desc: "AI coding assistant.", link: "https://github.com/features/copilot" }
+];
+
+const container = document.getElementById("aiContainer");
+const searchInput = document.getElementById("search");
+const categorySelect = document.getElementById("category");
+
+function renderTools() {
+    container.innerHTML = "";
+
+    const search = searchInput.value.toLowerCase();
+    const category = categorySelect.value;
+
+    aiTools
+        .filter(t =>
+            t.name.toLowerCase().includes(search) &&
+            (category === "all" || t.category === category)
+        )
+        .forEach(t => {
+            const card = document.createElement("div");
+            card.className = "ai-card";
+            card.innerHTML = `
+                <h3>${t.name}</h3>
+                <span>${t.category}</span>
+                <p>${t.desc}</p>
+                <a href="${t.link}" target="_blank" rel="noopener noreferrer">Access</a>
+            `;
+            container.appendChild(card);
+        });
+}
+
+searchInput.addEventListener("input", renderTools);
+categorySelect.addEventListener("change", renderTools);
+
+function toggleTheme() {
+    document.body.classList.toggle("light");
+}
+
+renderTools();
+</script>
+
+</body>
+</html>
